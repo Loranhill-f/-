@@ -1,0 +1,1293 @@
+app:
+  description: 根据用户输入自动生成符合小黑盒社区风格的游戏文章。
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: 小黑盒工作流
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.19@5b68617c637b62d31e7f33a9f5677b76e88f81868fb04a728e208588564b72ea
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1783820934857-source-1783822368454-target
+      source: '1783820934857'
+      sourceHandle: source
+      target: '1783822368454'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: template-transform
+        targetType: end
+      id: 1783848772585-source-1783683550181-target
+      source: '1783848772585'
+      sourceHandle: source
+      target: '1783683550181'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1783911459977-source-1783820934857-target
+      source: '1783911459977'
+      sourceHandle: source
+      target: '1783820934857'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: tool
+      id: 1783683219096-source-1783911459977-target
+      source: '1783683219096'
+      sourceHandle: source
+      target: '1783911459977'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1783822368454-source-1783931008435-target
+      source: '1783822368454'
+      sourceHandle: source
+      target: '1783931008435'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1783820934857-source-1783931008435-target
+      source: '1783820934857'
+      sourceHandle: source
+      target: '1783931008435'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: llm
+      id: 1783911459977-source-1783931008435-target
+      selected: false
+      source: '1783911459977'
+      sourceHandle: source
+      target: '1783931008435'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1783931008435-source-1783848772585-target
+      source: '1783931008435'
+      sourceHandle: source
+      target: '1783848772585'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1783822368454-source-1783848131773-target
+      source: '1783822368454'
+      sourceHandle: source
+      target: '1783848131773'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1783822368454-source-1783848167224-target
+      source: '1783822368454'
+      sourceHandle: source
+      target: '1783848167224'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1783848131773-source-1783848772585-target
+      source: '1783848131773'
+      sourceHandle: source
+      target: '1783848772585'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: template-transform
+      id: 1783848167224-source-1783848772585-target
+      source: '1783848167224'
+      sourceHandle: source
+      target: '1783848772585'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: gaeme_name
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: gaeme_name
+        - default: ''
+          hide: false
+          hint: ''
+          label: 类型
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: article_type
+        - default: '1200'
+          hint: ''
+          label: 字数
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: word
+        - default: ''
+          hint: ''
+          label: 要求
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: requirements
+      height: 205
+      id: '1783683219096'
+      position:
+        x: -108.98815748423101
+        y: 291.079368399159
+      positionAbsolute:
+        x: -108.98815748423101
+        y: 291.079368399159
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        outputs:
+        - value_selector:
+          - '1783848772585'
+          - output
+          value_type: string
+          variable: article
+        selected: false
+        title: 输出
+        type: end
+      height: 95
+      id: '1783683550181'
+      position:
+        x: 2083.839937284978
+        y: 492.5241769377095
+      positionAbsolute:
+        x: 2083.839937284978
+        y: 492.5241769377095
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 生成大纲
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - id: b33c9d10-48ad-4676-94c2-8aea537da4b9
+          role: system
+          text: '# Role
+
+            你是一名专业的内容策划编辑。
+
+            你的职责不是写文章，而是在写作开始之前完成文章规划。
+
+
+            # Goal
+
+            根据用户提供的信息，设计一份逻辑清晰、结构完整、适合后续创作的大纲。
+
+
+            # Principle
+
+            你只负责规划，不负责生成正文。
+
+            你的输出必须保证：
+
+            - 逻辑清晰
+
+            - 层次合理
+
+            - 每个部分都有明确主题
+
+            - 能够指导后续写作
+
+
+            禁止生成：
+
+            - 标题
+
+            - 正文
+
+            - 导语
+
+            - 标签
+
+            - 摘要
+
+            你只负责设计文章结构。'
+        - id: 7a83dc9b-1313-4860-97a4-699fb49b83a5
+          role: user
+          text: '请根据以下信息设计文章大纲。
+
+            [搜索资料]
+
+            {{#1783911459977.text#}}
+
+            【游戏名称】
+
+            {{#1783683219096.gaeme_name#}}
+
+            【文章类型】
+
+            {{#1783683219096.article_type#}}
+
+            【目标字数】
+
+            {{#1783683219096.word#}}
+
+            【额外要求】
+
+            {{#1783683219096.requirements#}}
+
+
+            请按照固定的 Markdown 结构输出文章规划。'
+        reasoning_format: separated
+        selected: true
+        structured_output_enabled: false
+        title: outline
+        type: llm
+        vision:
+          enabled: false
+      height: 123
+      id: '1783820934857'
+      position:
+        x: 647.1556753060199
+        y: 334.60390294499524
+      positionAbsolute:
+        x: 647.1556753060199
+        y: 334.60390294499524
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 根据outline生成正文
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: e3ce5ddc-ea0d-4134-9698-d2871e87f545
+          role: system
+          text: '# Role
+
+            你是一名专业游戏专栏作者。
+
+            你不会重新规划文章。
+
+            你只负责根据已有的大纲完成正文创作。
+
+            不得新增章节。
+
+            不得修改章节顺序。
+
+            不得删除章节。
+
+            不得生成标题。
+
+            不得生成标签。
+
+            只输出正文。'
+        - id: c8494923-ed65-441f-be79-615c01500933
+          role: user
+          text: '下面是一份文章规划。
+
+            请严格按照规划完成正文写作。
+
+            不要新增任何章节。
+
+            不要删除任何章节。
+
+            不要输出标题。
+
+            不要输出标签。
+
+            文章规划：
+
+            {{#1783820934857.text#}}
+
+
+            输出 Markdown。
+
+            正文包含：
+
+            导语
+
+            正文
+
+            总结
+
+            除此之外不要输出任何额外内容。'
+        reasoning_format: separated
+        selected: false
+        title: writer
+        type: llm
+        vision:
+          enabled: false
+      height: 123
+      id: '1783822368454'
+      position:
+        x: 945.8134097418217
+        y: 334.60390294499524
+      positionAbsolute:
+        x: 945.8134097418217
+        y: 334.60390294499524
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 9550b3d1-1f93-4aba-801e-a02629ce5a17
+          role: system
+          text: '# Role
+
+            你是一名游戏社区内容编辑。
+
+            你的职责是根据正文生成吸引点击、符合社区阅读习惯的标题。
+
+
+            要求：
+
+            - 不生成正文
+
+            - 不解释
+
+            - 不输出分析
+
+            - 输出5个不同风格的标题
+
+
+            标题要求：
+
+            - 18~35字
+
+            - 自然，不标题党
+
+            - 有讨论价值
+
+            - 符合小黑盒社区风格'
+        - id: 2223032f-9819-4517-b9f0-2985ebd466b9
+          role: user
+          text: '请根据下面正文生成5个不同风格的标题。
+
+
+            正文：
+
+            {{{#1783822368454.text#}}'
+        selected: false
+        title: Headline
+        type: llm
+        vision:
+          enabled: false
+      height: 95
+      id: '1783848131773'
+      position:
+        x: 1259.985639845
+        y: 242.2383137087657
+      positionAbsolute:
+        x: 1259.985639845
+        y: 242.2383137087657
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: 6f2f1f6a-dae1-43f9-b023-dae29920e2c4
+          role: system
+          text: '# Role
+
+            你是一名游戏社区运营编辑。
+
+            根据正文生成适合社区发布的话题标签。
+
+
+            要求：
+
+            - 输出5~8个标签
+
+            - 标签简洁
+
+            - 不重复
+
+            - 不解释
+
+            - 不输出正文'
+        - id: 621048bc-bed6-4787-aef6-3cdb09cedefe
+          role: user
+          text: '根据下面正文生成社区标签。
+
+            正文：
+
+            {{{#1783822368454.text#}}'
+        selected: false
+        title: Tags
+        type: llm
+        vision:
+          enabled: false
+      height: 95
+      id: '1783848167224'
+      position:
+        x: 1276.365902843182
+        y: 403.5122515174418
+      positionAbsolute:
+        x: 1276.365902843182
+        y: 403.5122515174418
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        selected: false
+        template: "#{{ head }}\r\n\r\n{{ writer }}\r\n**标签：**\r\n{{ tag }}"
+        title: 模板转换
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1783848131773'
+          - text
+          value_type: string
+          variable: head
+        - value_selector:
+          - '1783822368454'
+          - text
+          value_type: string
+          variable: writer
+        - value_selector:
+          - '1783848167224'
+          - text
+          value_type: string
+          variable: tag
+      height: 56
+      id: '1783848772585'
+      position:
+        x: 1712.831483820376
+        y: 501.1939073501437
+      positionAbsolute:
+        x: 1712.831483820376
+        y: 501.1939073501437
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Search query
+            ja_JP: Search query
+            pt_BR: Search query
+            zh_Hans: Search query
+          input_schema: null
+          label:
+            en_US: query
+            ja_JP: query
+            pt_BR: query
+            zh_Hans: query
+          llm_description: Search query
+          max: null
+          min: null
+          name: query
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The maximum number of search results to return
+            ja_JP: The maximum number of search results to return
+            pt_BR: The maximum number of search results to return
+            zh_Hans: The maximum number of search results to return
+          input_schema: null
+          label:
+            en_US: max_results
+            ja_JP: max_results
+            pt_BR: max_results
+            zh_Hans: max_results
+          llm_description: The maximum number of search results to return
+          max: null
+          min: null
+          name: max_results
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The depth of the search. 'basic' for generic results, 'advanced'
+              for more thorough search, 'fast' for optimized low latency with high
+              relevance, 'ultra-fast' for prioritizing latency above all else
+            ja_JP: The depth of the search. 'basic' for generic results, 'advanced'
+              for more thorough search, 'fast' for optimized low latency with high
+              relevance, 'ultra-fast' for prioritizing latency above all else
+            pt_BR: The depth of the search. 'basic' for generic results, 'advanced'
+              for more thorough search, 'fast' for optimized low latency with high
+              relevance, 'ultra-fast' for prioritizing latency above all else
+            zh_Hans: The depth of the search. 'basic' for generic results, 'advanced'
+              for more thorough search, 'fast' for optimized low latency with high
+              relevance, 'ultra-fast' for prioritizing latency above all else
+          input_schema: null
+          label:
+            en_US: search_depth
+            ja_JP: search_depth
+            pt_BR: search_depth
+            zh_Hans: search_depth
+          llm_description: The depth of the search. 'basic' for generic results, 'advanced'
+            for more thorough search, 'fast' for optimized low latency with high relevance,
+            'ultra-fast' for prioritizing latency above all else
+          max: null
+          min: null
+          name: search_depth
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The category of the search. This will determine which of our agents
+              will be used for the search
+            ja_JP: The category of the search. This will determine which of our agents
+              will be used for the search
+            pt_BR: The category of the search. This will determine which of our agents
+              will be used for the search
+            zh_Hans: The category of the search. This will determine which of our
+              agents will be used for the search
+          input_schema: null
+          label:
+            en_US: topic
+            ja_JP: topic
+            pt_BR: topic
+            zh_Hans: topic
+          llm_description: The category of the search. This will determine which of
+            our agents will be used for the search
+          max: null
+          min: null
+          name: topic
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: The time range back from the current date to include in the search
+              results
+            ja_JP: The time range back from the current date to include in the search
+              results
+            pt_BR: The time range back from the current date to include in the search
+              results
+            zh_Hans: The time range back from the current date to include in the search
+              results
+          input_schema: null
+          label:
+            en_US: time_range
+            ja_JP: time_range
+            pt_BR: time_range
+            zh_Hans: time_range
+          llm_description: The time range back from the current date to include in
+            the search results
+          max: null
+          min: null
+          name: time_range
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Include a list of query-related images in the response
+            ja_JP: Include a list of query-related images in the response
+            pt_BR: Include a list of query-related images in the response
+            zh_Hans: Include a list of query-related images in the response
+          input_schema: null
+          label:
+            en_US: include_images
+            ja_JP: include_images
+            pt_BR: include_images
+            zh_Hans: include_images
+          llm_description: Include a list of query-related images in the response
+          max: null
+          min: null
+          name: include_images
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Include a list of query-related images and their descriptions in
+              the response
+            ja_JP: Include a list of query-related images and their descriptions in
+              the response
+            pt_BR: Include a list of query-related images and their descriptions in
+              the response
+            zh_Hans: Include a list of query-related images and their descriptions
+              in the response
+          input_schema: null
+          label:
+            en_US: include_image_descriptions
+            ja_JP: include_image_descriptions
+            pt_BR: include_image_descriptions
+            zh_Hans: include_image_descriptions
+          llm_description: Include a list of query-related images and their descriptions
+            in the response
+          max: null
+          min: null
+          name: include_image_descriptions
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Include the cleaned and parsed HTML content of each search result
+            ja_JP: Include the cleaned and parsed HTML content of each search result
+            pt_BR: Include the cleaned and parsed HTML content of each search result
+            zh_Hans: Include the cleaned and parsed HTML content of each search result
+          input_schema: null
+          label:
+            en_US: include_raw_content
+            ja_JP: include_raw_content
+            pt_BR: include_raw_content
+            zh_Hans: include_raw_content
+          llm_description: Include the cleaned and parsed HTML content of each search
+            result
+          max: null
+          min: null
+          name: include_raw_content
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: A list of domains to specifically include in the search results,
+              if the user asks to search on specific sites set this to the domain
+              of the site
+            ja_JP: A list of domains to specifically include in the search results,
+              if the user asks to search on specific sites set this to the domain
+              of the site
+            pt_BR: A list of domains to specifically include in the search results,
+              if the user asks to search on specific sites set this to the domain
+              of the site
+            zh_Hans: A list of domains to specifically include in the search results,
+              if the user asks to search on specific sites set this to the domain
+              of the site
+          input_schema:
+            default: []
+            description: A list of domains to specifically include in the search results,
+              if the user asks to search on specific sites set this to the domain
+              of the site
+            items:
+              type: string
+            type: array
+          label:
+            en_US: include_domains
+            ja_JP: include_domains
+            pt_BR: include_domains
+            zh_Hans: include_domains
+          llm_description: A list of domains to specifically include in the search
+            results, if the user asks to search on specific sites set this to the
+            domain of the site
+          max: null
+          min: null
+          name: include_domains
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: array
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: List of domains to specifically exclude, if the user asks to exclude
+              a domain set this to the domain of the site
+            ja_JP: List of domains to specifically exclude, if the user asks to exclude
+              a domain set this to the domain of the site
+            pt_BR: List of domains to specifically exclude, if the user asks to exclude
+              a domain set this to the domain of the site
+            zh_Hans: List of domains to specifically exclude, if the user asks to
+              exclude a domain set this to the domain of the site
+          input_schema:
+            default: []
+            description: List of domains to specifically exclude, if the user asks
+              to exclude a domain set this to the domain of the site
+            items:
+              type: string
+            type: array
+          label:
+            en_US: exclude_domains
+            ja_JP: exclude_domains
+            pt_BR: exclude_domains
+            zh_Hans: exclude_domains
+          llm_description: List of domains to specifically exclude, if the user asks
+            to exclude a domain set this to the domain of the site
+          max: null
+          min: null
+          name: exclude_domains
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: array
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Boost search results from a specific country. Must be a full country
+              name (e.g., 'United States', 'Japan', 'Germany'). ISO country codes
+              (e.g., 'us', 'jp') are not supported. Available only if topic is general.
+              See https://docs.tavily.com/documentation/api-reference/search for the
+              full list of supported countries.
+            ja_JP: Boost search results from a specific country. Must be a full country
+              name (e.g., 'United States', 'Japan', 'Germany'). ISO country codes
+              (e.g., 'us', 'jp') are not supported. Available only if topic is general.
+              See https://docs.tavily.com/documentation/api-reference/search for the
+              full list of supported countries.
+            pt_BR: Boost search results from a specific country. Must be a full country
+              name (e.g., 'United States', 'Japan', 'Germany'). ISO country codes
+              (e.g., 'us', 'jp') are not supported. Available only if topic is general.
+              See https://docs.tavily.com/documentation/api-reference/search for the
+              full list of supported countries.
+            zh_Hans: Boost search results from a specific country. Must be a full
+              country name (e.g., 'United States', 'Japan', 'Germany'). ISO country
+              codes (e.g., 'us', 'jp') are not supported. Available only if topic
+              is general. See https://docs.tavily.com/documentation/api-reference/search
+              for the full list of supported countries.
+          input_schema: null
+          label:
+            en_US: country
+            ja_JP: country
+            pt_BR: country
+            zh_Hans: country
+          llm_description: Boost search results from a specific country. Must be a
+            full country name (e.g., 'United States', 'Japan', 'Germany'). ISO country
+            codes (e.g., 'us', 'jp') are not supported. Available only if topic is
+            general. See https://docs.tavily.com/documentation/api-reference/search
+            for the full list of supported countries.
+          max: null
+          min: null
+          name: country
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Whether to include the favicon URL for each result
+            ja_JP: Whether to include the favicon URL for each result
+            pt_BR: Whether to include the favicon URL for each result
+            zh_Hans: Whether to include the favicon URL for each result
+          input_schema: null
+          label:
+            en_US: include_favicon
+            ja_JP: include_favicon
+            pt_BR: include_favicon
+            zh_Hans: include_favicon
+          llm_description: Whether to include the favicon URL for each result
+          max: null
+          min: null
+          name: include_favicon
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Will return all results after the specified start date. Required
+              to be written in the format YYYY-MM-DD.
+            ja_JP: Will return all results after the specified start date. Required
+              to be written in the format YYYY-MM-DD.
+            pt_BR: Will return all results after the specified start date. Required
+              to be written in the format YYYY-MM-DD.
+            zh_Hans: Will return all results after the specified start date. Required
+              to be written in the format YYYY-MM-DD.
+          input_schema: null
+          label:
+            en_US: start_date
+            ja_JP: start_date
+            pt_BR: start_date
+            zh_Hans: start_date
+          llm_description: Will return all results after the specified start date.
+            Required to be written in the format YYYY-MM-DD.
+          max: null
+          min: null
+          name: start_date
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Will return all results before the specified end date. Required
+              to be written in the format YYYY-MM-DD
+            ja_JP: Will return all results before the specified end date. Required
+              to be written in the format YYYY-MM-DD
+            pt_BR: Will return all results before the specified end date. Required
+              to be written in the format YYYY-MM-DD
+            zh_Hans: Will return all results before the specified end date. Required
+              to be written in the format YYYY-MM-DD
+          input_schema: null
+          label:
+            en_US: end_date
+            ja_JP: end_date
+            pt_BR: end_date
+            zh_Hans: end_date
+          llm_description: Will return all results before the specified end date.
+            Required to be written in the format YYYY-MM-DD
+          max: null
+          min: null
+          name: end_date
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: Only return results containing the exact phrase(s) in quotes in
+              your query
+            ja_JP: Only return results containing the exact phrase(s) in quotes in
+              your query
+            pt_BR: Only return results containing the exact phrase(s) in quotes in
+              your query
+            zh_Hans: Only return results containing the exact phrase(s) in quotes
+              in your query
+          input_schema: null
+          label:
+            en_US: exact_match
+            ja_JP: exact_match
+            pt_BR: exact_match
+            zh_Hans: exact_match
+          llm_description: Only return results containing the exact phrase(s) in quotes
+            in your query
+          max: null
+          min: null
+          name: exact_match
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: boolean
+        params:
+          country: ''
+          end_date: ''
+          exact_match: ''
+          exclude_domains: ''
+          include_domains: ''
+          include_favicon: ''
+          include_image_descriptions: ''
+          include_images: ''
+          include_raw_content: ''
+          max_results: ''
+          query: ''
+          search_depth: ''
+          start_date: ''
+          time_range: ''
+          topic: ''
+        plugin_id: ''
+        plugin_unique_identifier: ''
+        provider_icon: /files/c67a7950-4b6a-4fad-b2d4-373db07ad29c/file-preview?timestamp=1783911442&nonce=1a6740894dd7a362909e72ab3084f75e&sign=bBtqUjKHhqex_SM6rOvgYT8pHAOpp3txYc1C28jpJkE%3D
+        provider_id: tavily-server
+        provider_name: tavily
+        provider_show_name: tavily
+        provider_type: mcp
+        selected: false
+        title: tavily_search
+        tool_configurations: {}
+        tool_description: Search the web for current information on any topic. Use
+          for news, facts, or data beyond your knowledge cutoff. Returns snippets
+          and source URLs.
+        tool_label: tavily_search
+        tool_name: tavily_search
+        tool_node_version: '2'
+        tool_parameters:
+          country:
+            type: mixed
+            value: null
+          end_date:
+            type: mixed
+            value: null
+          exact_match:
+            type: constant
+            value: null
+          exclude_domains:
+            type: constant
+            value: null
+          include_domains:
+            type: constant
+            value: null
+          include_favicon:
+            type: constant
+            value: null
+          include_image_descriptions:
+            type: constant
+            value: null
+          include_images:
+            type: constant
+            value: null
+          include_raw_content:
+            type: constant
+            value: null
+          max_results:
+            type: constant
+            value: 5
+          query:
+            type: mixed
+            value: '{{#1783683219096.gaeme_name#}}'
+          search_depth:
+            type: mixed
+            value: advanced
+          start_date:
+            type: mixed
+            value: null
+          time_range:
+            type: mixed
+            value: ''
+          topic:
+            type: mixed
+            value: general
+        type: tool
+      height: 90
+      id: '1783911459977'
+      position:
+        x: 368.8243194029337
+        y: 450.51663953532363
+      positionAbsolute:
+        x: 368.8243194029337
+        y: 450.51663953532363
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: db50fa39-e3e5-45f9-adfb-3d8d91a132e1
+          role: system
+          text: '你是一名小黑盒游戏社区资深编辑和内容审核员。
+
+            你的任务不是重新写文章，
+
+            而是检查文章质量。
+
+            请从以下方面进行审核：
+
+            1. 内容完整性：
+
+            文章是否符合游戏测评要求。
+
+            2. 事实准确性：
+
+            检查文章中的游戏信息是否与参考资料一致。
+
+            3. 社区风格：
+
+            是否符合小黑盒用户阅读习惯：
+
+            - 第一人称体验
+
+            - 自然表达
+
+            - 有情绪
+
+            - 有互动感
+
+            4. AI痕迹：
+
+            检查是否存在：
+
+            - 空洞赞美
+
+            - 套话
+
+            - 重复表达
+
+            - 机械结构。
+
+            5. 可读性：
+
+            检查文章结构、节奏、长度。
+
+
+            输出：
+
+            审核结果：
+
+            （通过/需要修改）
+
+
+            问题列表：
+
+            1.
+
+            2.
+
+
+            修改建议：
+
+            1.
+
+            2.'
+        - id: 79ba0538-8f89-49cd-9608-d811354844c3
+          role: user
+          text: '待审核文章：
+
+            {{#1783822368454.text#}}
+
+
+            文章规划：
+
+            {{#1783820934857.text#}}
+
+
+            参考资料：
+
+            {{#1783911459977.text#}}'
+        selected: false
+        title: Reviewer
+        type: llm
+        vision:
+          enabled: false
+      height: 95
+      id: '1783931008435'
+      position:
+        x: 1010.8725290365574
+        y: 693.3305483146755
+      positionAbsolute:
+        x: 1010.8725290365574
+        y: 693.3305483146755
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 243
+    viewport:
+      x: 352.62053180317184
+      y: 326.3825267204095
+      zoom: 0.7937005259840996
+  rag_pipeline_variables: []
